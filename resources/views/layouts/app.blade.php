@@ -28,6 +28,8 @@
     <link rel="stylesheet" href="{{ asset('assets/css/icomoon.css') }}" type="text/css" media="all" />
     <link rel="stylesheet" href="{{ asset('assets/css/flexslider.css') }}" type="text/css" media="all" />
     <link rel="stylesheet" href="{{ asset('assets/css/font-awesome.min.css') }}" type="text/css" media="all" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" type="text/css" media="all" />
     <link rel="stylesheet" href="{{ asset('assets/css/scss/elements/theme-css.css') }}" type="text/css"
         media="all" />
@@ -36,59 +38,30 @@
     <link rel="stylesheet" href="{{ asset('build/assets/custom.css') }}" type="text/css" media="all" />
     @yield('extra_styles')
     <style>
-        /* Align language switcher with nav items on desktop */
-        .navbar_nav {
+        /* Ensure footer sticks to bottom and page fills viewport */
+        html,
+        body {
+            height: 100%;
+        }
+
+        #page {
+            min-height: 100vh;
             display: flex;
-            align-items: center;
+            flex-direction: column;
         }
 
-        .navbar_nav .menu-item.nav-item {
+        #wrapper_full {
+            flex: 1 0 auto;
             display: flex;
-            align-items: center;
+            flex-direction: column;
         }
 
-        /* Ensure nav links (including the language button) are vertically centered */
-        .navbar_nav .menu-item.nav-item .nav-link {
-            display: inline-flex;
-            align-items: center;
-            align-self: center;
-            margin-top: 0;
-            margin-bottom: 0;
-            vertical-align: middle;
+        #content {
+            flex: 1 0 auto;
         }
 
-        .navbar_nav .nav-link.lang-switch-btn {
-            background: none !important;
-            color: #fff !important;
-            padding: 6px 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border-radius: 0;
-        }
-
-        .navbar_nav .nav-link.lang-switch-btn svg {
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        /* Mobile: stack hours and days on two lines */
-        @media (max-width: 767px) {
-            .mobile_topbar_text {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: flex-start;
-                gap: 2px;
-            }
-
-            .mobile_topbar_hours,
-            .mobile_topbar_days {
-                display: block !important;
-            }
-
-            .lang-switcher-mobile {
-                display: inline-flex !important;
-            }
+        .footer_area {
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -102,209 +75,8 @@
                 <div class="overlay"></div>
             </div>
             <!-- Header -->
-            <div class="header_area" id="header_contents">
-                <header class="header header_default style_three">
-                    <div class="mobile_topbar">
-                        <div class="medium-container">
-                            <div class="mobile_topbar_inner">
-                                <div class="navbar_togglers hamburger_menu color_white">
-                                    <span class="line"></span>
-                                    <span class="line"></span>
-                                    <span class="line"></span>
-                                </div>
-                                <div class="mobile_topbar_text">
-                                    <span class="mobile_topbar_hours"
-                                        data-i18n="messages.hours_range">{{ __('messages.hours_range') }}</span>
-                                    <span class="mobile_topbar_sep">|</span>
-                                    <span class="mobile_topbar_days"
-                                        data-i18n="messages.monday_friday">{{ __('messages.monday_friday') }}</span>
-                                </div>
-                                <a class="mobile_topbar_phone" href="tel:+15147048045"
-                                    aria-label="{{ __('messages.call_us') }}">
-                                    <i class="icon-phone-call"></i>
-                                </a>
-                                @php
-                                    $otherLocaleMobile = app()->getLocale() === 'fr' ? 'en' : 'fr';
-                                @endphp
-                                <a href="#" class="lang-switcher-mobile lang-switch-btn"
-                                    data-locale="{{ $otherLocaleMobile }}"
-                                    style="display:inline-flex; align-items:center; gap:4px; padding:4px 10px; cursor:pointer; text-decoration:none; background:#fff; border-radius:4px; margin-left:8px;">
-                                    @if ($otherLocaleMobile === 'en')
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25" width="24"
-                                            height="15" style="border-radius:2px;">
-                                            <rect width="40" height="25" fill="#fff" />
-                                            <rect width="10" height="25" fill="#FF0000" />
-                                            <rect x="30" width="10" height="25" fill="#FF0000" />
-                                            <path d="M20 4l-1.5 4.5H15l3 2.5-1 4L20 13l3 2-1-4 3-2.5h-3.5z"
-                                                fill="#FF0000" />
-                                        </svg>
-                                        <span style="font-weight:700; color:#333; font-size:11px;">EN</span>
-                                    @else
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25" width="24"
-                                            height="15" style="border-radius:2px;">
-                                            <rect width="40" height="25" fill="#003DA5" />
-                                            <rect y="10.5" width="40" height="4" fill="#fff" />
-                                            <rect x="18" width="4" height="25" fill="#fff" />
-                                            <g fill="#fff" transform="translate(9,5.5) scale(.35)">
-                                                <path
-                                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                            </g>
-                                            <g fill="#fff" transform="translate(26,5.5) scale(.35)">
-                                                <path
-                                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                            </g>
-                                            <g fill="#fff" transform="translate(9,16) scale(.35)">
-                                                <path
-                                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                            </g>
-                                            <g fill="#fff" transform="translate(26,16) scale(.35)">
-                                                <path
-                                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                            </g>
-                                        </svg>
-                                        <span style="font-weight:700; color:#333; font-size:11px;">FR</span>
-                                    @endif
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="header_mid">
-                        <div class="medium-container">
-                            <div class="row align-items-center">
-                                <div class="col-xl-3 col-lg-2 col-md-12">
-                                    <div class="logo mid_logo_icon">
-                                        <a href="{{ route('home', ['locale' => app()->getLocale()]) }}"
-                                            class="logo_mid">
-                                            <img src="{{ asset('assets/images/logo-wide.png') }}"
-                                                alt="{{ __('messages.app_name') }}" class="logo_default" />
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-xl-9 col-lg-10 col-md-12 col-sm-12 header_mid_info">
-                                    <div class="row">
-                                        <div class="col-lg-4 d-none d-lg-block same_column hidden-sm"></div>
-                                        <div class="col-6 col-lg-4 same_column">
-                                            <div class="mid_content one">
-                                                <span class="icon-deadline mid_icon"></span>
-                                                <div class="text">
-                                                    <h4 data-i18n="messages.hours_range">
-                                                        {{ __('messages.hours_range') }}</h4>
-                                                    <p data-i18n="messages.monday_friday">
-                                                        {{ __('messages.monday_friday') }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-lg-4 same_column">
-                                            <div class="mid_content one">
-                                                <span class="icon-24-hours mid_icon"></span>
-                                                <div class="text">
-                                                    <h4 data-i18n="messages.contact_number">
-                                                        {{ __('messages.contact_number') }}</h4>
-                                                    <p>+15147048045</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="navbar_outer mod_btn_enable get_sticky_header">
-                        <div class="medium-container">
-                            <div class="row align-items-center">
-                                <div class="col-lg-12 menu_column">
-                                    <div class="navbar_togglers hamburger_menu">
-                                        <span class="line"></span>
-                                        <span class="line"></span>
-                                        <span class="line"></span>
-                                    </div>
-                                    <div class="header_content_collapse">
-                                        <div class="header_menu_box">
-                                            <div class="navigation_menu">
-                                                @php
-                                                    $otherLocale = app()->getLocale() === 'fr' ? 'en' : 'fr';
-                                                @endphp
-                                                <ul id="myNavbar" class="navbar_nav">
-                                                    <li class="menu-item nav-item">
-                                                        <a href="#" id="lang-switcher"
-                                                            class="nav-link lang-switch-btn"
-                                                            data-locale="{{ $otherLocale }}"
-                                                            style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; cursor:pointer; text-decoration:none;">
-                                                            @if ($otherLocale === 'en')
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 40 25" width="28" height="18"
-                                                                    style="border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.2);">
-                                                                    <rect width="40" height="25"
-                                                                        fill="#fff" />
-                                                                    <rect width="10" height="25"
-                                                                        fill="#FF0000" />
-                                                                    <rect x="30" width="10" height="25"
-                                                                        fill="#FF0000" />
-                                                                    <path
-                                                                        d="M20 4l-1.5 4.5H15l3 2.5-1 4L20 13l3 2-1-4 3-2.5h-3.5z"
-                                                                        fill="#FF0000" />
-                                                                </svg>
-                                                                <span
-                                                                    style="font-weight:700; color:#fff; font-size:13px;">EN</span>
-                                                            @else
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 40 25" width="28" height="18"
-                                                                    style="border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.2);">
-                                                                    <rect width="40" height="25"
-                                                                        fill="#003DA5" />
-                                                                    <rect y="10.5" width="40" height="4"
-                                                                        fill="#fff" />
-                                                                    <rect x="18" width="4" height="25"
-                                                                        fill="#fff" />
-                                                                    <g fill="#fff"
-                                                                        transform="translate(9,5.5) scale(.35)">
-                                                                        <path
-                                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                                                    </g>
-                                                                    <g fill="#fff"
-                                                                        transform="translate(26,5.5) scale(.35)">
-                                                                        <path
-                                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                                                    </g>
-                                                                    <g fill="#fff"
-                                                                        transform="translate(9,16) scale(.35)">
-                                                                        <path
-                                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                                                    </g>
-                                                                    <g fill="#fff"
-                                                                        transform="translate(26,16) scale(.35)">
-                                                                        <path
-                                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                                                    </g>
-                                                                </svg>
-                                                                <span
-                                                                    style="font-weight:700; color:#fff; font-size:13px;">FR</span>
-                                                            @endif
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item nav-item active">
-                                                        <a href="{{ route('home', ['locale' => app()->getLocale()]) }}"
-                                                            class="nav-link">
-                                                            <span
-                                                                data-i18n="messages.home">{{ __('messages.home') }}</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item nav-item">
-                                                        <a href="#" class="nav-link">
-                                                            <span
-                                                                data-i18n="messages.about">{{ __('messages.about') }}</span>
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </header>
-            </div>
+
+            @include('partials.header')
 
             <!-- Page Content -->
             <div id="content" class="site-content">
@@ -477,12 +249,18 @@
                     }
 
                     if (value && typeof value === 'string') {
-                        // Check if it's an input placeholder
-                        if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
-                            el.placeholder = value;
-                        } else if (el.tagName === 'INPUT' && el.type === 'submit') {
-                            el.value = value;
+                        // If element supports placeholder attribute (input, textarea), update it
+                        if (el.hasAttribute && el.hasAttribute('placeholder')) {
+                            el.setAttribute('placeholder', value);
+                        } else if (el.tagName === 'INPUT') {
+                            // input elements (buttons / submits)
+                            if (el.type === 'submit' || el.type === 'button') {
+                                el.value = value;
+                            } else {
+                                el.value = value;
+                            }
                         } else {
+                            // default to updating visible text
                             el.textContent = value;
                         }
                     }
@@ -490,7 +268,7 @@
             }
 
             /**
-             * Switch language via AJAX without page refresh.
+             * Switch language via AJAX and apply translations in-place.
              */
             function switchLanguage(targetLocale) {
                 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
@@ -510,61 +288,89 @@
                         return response.json();
                     })
                     .then(function(data) {
-                        if (data.success) {
-                            // Apply translations to data-i18n elements
-                            applyTranslations(data.translations);
+                        if (!data || !data.success) return;
 
-                            // Update the <html> lang attribute
-                            document.documentElement.lang = targetLocale;
+                        // Apply translations to DOM nodes annotated with data-i18n
+                        applyTranslations(data.translations || {});
 
-                            // Update the URL using History API
-                            const newUrl = buildLocalizedUrl(targetLocale);
-                            window.history.pushState({
-                                locale: targetLocale
-                            }, '', newUrl);
+                        // Update document lang attribute
+                        const locale = data.locale || targetLocale;
+                        document.documentElement.lang = locale;
 
-                            // Update all switcher buttons (desktop + mobile) with flag + label
-                            const otherLocale = targetLocale === 'fr' ? 'en' : 'fr';
-                            const canadaFlag =
-                                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25" width="{W}" height="{H}" style="border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.2);"><rect width="40" height="25" fill="#fff"/><rect width="10" height="25" fill="#FF0000"/><rect x="30" width="10" height="25" fill="#FF0000"/><path d="M20 4l-1.5 4.5H15l3 2.5-1 4L20 13l3 2-1-4 3-2.5h-3.5z" fill="#FF0000"/></svg>';
-                            const quebecFlag =
-                                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25" width="{W}" height="{H}" style="border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.2);"><rect width="40" height="25" fill="#003DA5"/><rect y="10.5" width="40" height="4" fill="#fff"/><rect x="18" width="4" height="25" fill="#fff"/><g fill="#fff" transform="translate(9,5.5) scale(.35)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></g><g fill="#fff" transform="translate(26,5.5) scale(.35)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></g><g fill="#fff" transform="translate(9,16) scale(.35)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></g><g fill="#fff" transform="translate(26,16) scale(.35)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></g></svg>';
+                        // Update URL (history) to reflect locale without full reload
+                        const newUrl = buildLocalizedUrl(locale);
+                        window.history.pushState({
+                            locale: locale
+                        }, '', newUrl);
 
-                            document.querySelectorAll('.lang-switch-btn').forEach(function(btn) {
-                                btn.setAttribute('data-locale', otherLocale);
-                                var isMobile = btn.classList.contains('lang-switcher-mobile');
-                                var w = isMobile ? '24' : '28';
-                                var h = isMobile ? '15' : '18';
-                                var fs = isMobile ? '11px' : '13px';
-                                var color = isMobile ? '#333' : '#fff';
-                                var flag = otherLocale === 'en' ? canadaFlag : quebecFlag;
-                                flag = flag.replace(/\{W\}/g, w).replace(/\{H\}/g, h);
-                                btn.innerHTML = flag +
-                                    '<span style="font-weight:700;color:' + color + ';font-size:' + fs +
-                                    ';">' +
-                                    otherLocale.toUpperCase() + '</span>';
+                        // Update anchors and form actions to include locale prefix
+                        document.querySelectorAll('a[href^="/"]').forEach(a => {
+                            const href = a.getAttribute('href');
+                            if (!href) return;
+                            if (/^\/(en|fr)\//.test(href)) {
+                                a.setAttribute('href', href.replace(/^\/(en|fr)\//, `/${locale}/`));
+                            } else {
+                                a.setAttribute('href', `/${locale}${href}`);
+                            }
+                        });
+                        document.querySelectorAll('form[action^="/"]').forEach(f => {
+                            const action = f.getAttribute('action');
+                            if (!action) return;
+                            if (/^\/(en|fr)\//.test(action)) {
+                                f.setAttribute('action', action.replace(/^\/(en|fr)\//, `/${locale}/`));
+                            } else {
+                                f.setAttribute('action', `/${locale}${action}`);
+                            }
+                        });
+
+                        // Update any alternate hreflang links
+                        document.querySelectorAll('link[rel="alternate"]').forEach(link => {
+                            const href = link.getAttribute('href');
+                            if (!href) return;
+                            link.setAttribute('href', href.replace(/^\/(en|fr)\//, `/${locale}/`));
+                        });
+
+                        // Update language toggle buttons so they flip to the opposite locale
+                        try {
+                            const newTarget = locale === 'en' ? 'fr' : 'en';
+                            document.querySelectorAll('.lang-switch-btn').forEach(btn => {
+                                btn.setAttribute('data-locale', newTarget);
+                                const span = btn.querySelector('span');
+                                if (span) span.textContent = newTarget.toUpperCase();
                             });
+                        } catch (e) {
+                            console.warn('Failed to update language toggle buttons', e);
+                        }
 
-                            // Update hreflang tags
-                            document.querySelectorAll('link[hreflang]').forEach(function(link) {
-                                const hl = link.getAttribute('hreflang');
-                                // Get path after basePath + locale
-                                let rel = window.location.pathname;
-                                if (basePath && rel.startsWith(basePath)) {
-                                    rel = rel.substring(basePath.length);
-                                }
-                                rel = rel.replace(/^\/[a-z]{2}/, '');
-                                if (hl === 'x-default') {
-                                    link.href = window.location.origin + basePath + '/fr' + rel;
-                                } else {
-                                    link.href = window.location.origin + basePath + '/' + hl + rel;
-                                }
-                            });
+                        // Repopulate selects for service brands/types if translations provided
+                        try {
+                            const svc = data.translations && data.translations.service;
+                            if (svc) {
+                                const repop = (key, selector) => {
+                                    const items = svc[key];
+                                    if (!items) return;
+                                    document.querySelectorAll(selector).forEach(select => {
+                                        const current = select.value;
+                                        select.innerHTML = '';
+                                        Object.entries(items).forEach(([val, label]) => {
+                                            const opt = document.createElement('option');
+                                            opt.value = val;
+                                            opt.textContent = label;
+                                            select.appendChild(opt);
+                                        });
+                                        if (current) select.value = current;
+                                    });
+                                };
+                                repop('brands', 'select[name="brand"]');
+                                repop('types', 'select[name="type"]');
+                            }
+                        } catch (e) {
+                            console.warn('Failed to repopulate selects', e);
                         }
                     })
                     .catch(function(error) {
                         console.error('Language switch failed:', error);
-                        // Fallback: do a full redirect
+                        // Fallback: perform a full redirect
                         window.location.href = buildLocalizedUrl(targetLocale);
                     });
             }

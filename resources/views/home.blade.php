@@ -13,7 +13,8 @@
                     <div class="auto-container" style="margin-left: 0; margin-right: auto; padding-left: 0">
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <div class="slider_content" style="padding: 50px 0px">
+                                <div class="slider_content"
+                                    style="padding: 50px 0px; max-width: 900px; margin: 0 auto; text-align: center;">
                                     <h1 class="animated _fadeInDownBig goUP" data-i18n="messages.hero_title">
                                         {{ __('messages.hero_title') }}</h1>
                                     <p class="animated _flipInY" data-i18n="messages.hero_subtitle">
@@ -86,8 +87,8 @@
                                             <h2 class="title_service"><a href="#">{{ __('messages.service_2') }}</a>
                                             </h2>
                                             <p class="short_desc">{{ __('messages.service_2_desc') }}</p>
-                                            <a class="read_more" href="#">{{ __('messages.read_more') }} <i
-                                                    class="icon-right-arrow-long"></i></a>
+                                            {{-- <a class="read_more" href="#">{{ __('messages.read_more') }} <i
+                                                    class="icon-right-arrow-long"></i></a> --}}
                                             <div class="bg_icon">
                                                 <span class="icon icon-thumbs-up icon"></span>
                                             </div>
@@ -108,8 +109,8 @@
                                             <h2 class="title_service"><a href="#">{{ __('messages.service_3') }}</a>
                                             </h2>
                                             <p class="short_desc">{{ __('messages.service_3_desc') }}</p>
-                                            <a class="read_more" href="#">{{ __('messages.read_more') }} <i
-                                                    class="icon-right-arrow-long"></i></a>
+                                            {{-- <a class="read_more" href="#">{{ __('messages.read_more') }} <i
+                                                    class="icon-right-arrow-long"></i></a> --}}
                                             <div class="bg_icon">
                                                 <span class="icon icon-thumbs-up icon"></span>
                                             </div>
@@ -133,8 +134,7 @@
                 <div class="col-xl-6 col-lg-12 mb-5 mb-lg-5 mb-xl-0">
                     <div class="image_boxes style_four">
                         <div class="image_box one">
-                            <img src="{{ asset('assets/images/about/about-11.jpg') }}" class="img-fluid"
-                                alt="about" />
+                            <img src="{{ asset('assets/images/about/about-11.jpg') }}" class="img-fluid" alt="about" />
                         </div>
                         <div class="image_box">
                             <div class="row">
@@ -438,107 +438,4 @@
         <div class="pd_bottom_70"></div>
     </section>
 
-    <!-- Blog Section -->
-    <section class="blog-section">
-        <div class="pd_top_80"></div>
-        <div class="container">
-            <div class="row gutter_35px">
-                <div class="col-lg-12">
-                    <div class="title_all_box style_three text-center dark_color">
-                        <div class="title_sections three">
-                            <div class="before_title" data-i18n="messages.find_out_our">{{ __('messages.find_out_our') }}
-                            </div>
-                            <h2 data-i18n="messages.latest_articles">{{ __('messages.latest_articles') }}</h2>
-                        </div>
-                        <div class="mr_bottom_25"></div>
-                    </div>
-                </div>
-                <div class="col-lg-12">
-                    <div class="blog_post_section three_column news_wrapper_grid style_five">
-                        <div class="grid_show_case grid_layout clearfix">
-                            <div class="grid_box _card">
-                                <div class="news_box style_five">
-                                    <div class="content_box">
-                                        <ul>
-                                            <li>
-                                                <div class="comments">
-                                                    <i class="icon-text"></i>
-                                                    <a href="#">{{ __('messages.post_comment') }}</a>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <span class="fa fa-clock-o"></span>
-                                                    October 6, 2024
-                                                </a>
-                                            </li>
-                                        </ul>
-                                        <h2 class="title">
-                                            <a href="#">{{ __('messages.maintenance_tips') }}</a>
-                                        </h2>
-                                        <p class="short_desc">{{ __('messages.maintenance_desc') }}</p>
-                                        <a href="#" class="link__go">{{ __('messages.read_more') }} <i
-                                                class="icon-right-arrow-long"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="grid_box _card">
-                                <div class="news_box style_five">
-                                    <div class="content_box">
-                                        <ul>
-                                            <li>
-                                                <div class="comments">
-                                                    <i class="icon-text"></i>
-                                                    <a href="#">{{ __('messages.post_comment') }}</a>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <span class="fa fa-clock-o"></span>
-                                                    October 8, 2024
-                                                </a>
-                                            </li>
-                                        </ul>
-                                        <h2 class="title">
-                                            <a href="#">{{ __('messages.repair_vs_replace') }}</a>
-                                        </h2>
-                                        <p class="short_desc">{{ __('messages.repair_desc') }}</p>
-                                        <a href="#" class="link__go">{{ __('messages.read_more') }} <i
-                                                class="icon-right-arrow-long"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="grid_box _card">
-                                <div class="news_box style_five">
-                                    <div class="content_box">
-                                        <ul>
-                                            <li>
-                                                <div class="comments">
-                                                    <i class="icon-text"></i>
-                                                    <a href="#">{{ __('messages.post_comment') }}</a>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <span class="fa fa-clock-o"></span>
-                                                    October 10, 2024
-                                                </a>
-                                            </li>
-                                        </ul>
-                                        <h2 class="title">
-                                            <a href="#">{{ __('messages.refrigerator_problems') }}</a>
-                                        </h2>
-                                        <p class="short_desc">{{ __('messages.fridge_desc') }}</p>
-                                        <a href="#" class="link__go">{{ __('messages.read_more') }} <i
-                                                class="icon-right-arrow-long"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="pd_bottom_60"></div>
-    </section>
 @endsection
