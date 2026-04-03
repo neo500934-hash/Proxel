@@ -1,3 +1,5 @@
+# Ignore large zip file
+pr.zip
 *.log
 .DS_Store
 .env
