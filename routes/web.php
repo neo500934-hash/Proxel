@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\CommercialServiceRequestController;
@@ -11,7 +12,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Visiting / with no locale prefix redirects to /fr (or session/browser pref).
 */
-use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     $locale = session('locale', 'fr');
@@ -25,29 +25,6 @@ Route::get('/', function () {
 */
 Route::post('/api/language/switch', [LanguageController::class, 'switch'])
     ->name('language.switch');
-
-Route::view('/admin', 'admin.dashboard')->name('admin.dashboard')->middleware('auth');
-// Admin: list service requests (auth protected)
-Route::get('/admin/service-requests', function () {
-    $requests = \App\Models\ServiceRequest::latest()->get();
-    return view('admin.service_requests', compact('requests'));
-})->name('admin.service_requests')->middleware('auth');
-
-Route::get('/admin/commercial-service-requests', function () {
-    $requests = \App\Models\CommercialServiceRequest::latest()->get();
-    return view('admin.commercial_service_requests', compact('requests'));
-})->name('admin.commercial_service_requests')->middleware('auth');
-
-// Admin: show single service request details (auth protected)
-Route::get('/admin/service-requests/{id}', function ($id) {
-    $r = \App\Models\ServiceRequest::findOrFail($id);
-    return view('admin.service_request_detail', ['request' => $r]);
-})->name('admin.service_request.show')->middleware('auth');
-
-Route::get('/admin/commercial-service-requests/{id}', function ($id) {
-    $r = \App\Models\CommercialServiceRequest::findOrFail($id);
-    return view('admin.commercial_service_request_detail', ['request' => $r]);
-})->name('admin.commercial_service_request.show')->middleware('auth');
 
 // Temporary test route to verify mail sending (remove in production)
 Route::get('/mail-test', function () {
@@ -80,6 +57,24 @@ Route::get('/mail-test', function () {
 
 /*
 |--------------------------------------------------------------------------
+| Admin Panel Routes
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'blank'])->name('dashboard');
+    Route::get('/profile', [AdminController::class, 'profile'])->name('profile');
+    Route::get('/blank', [AdminController::class, 'blank'])->name('blank');
+    Route::get('/buttons', [AdminController::class, 'buttons'])->name('buttons');
+    Route::get('/forms', [AdminController::class, 'forms'])->name('forms');
+    Route::get('/cards', [AdminController::class, 'cards'])->name('cards');
+    Route::get('/typography', [AdminController::class, 'typography'])->name('typography');
+    Route::get('/icons', [AdminController::class, 'icons'])->name('icons');
+    Route::get('/charts', [AdminController::class, 'charts'])->name('charts');
+    Route::get('/maps', [AdminController::class, 'maps'])->name('maps');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Localized Routes
 |--------------------------------------------------------------------------
 | All routes are grouped under /{locale} and pass through the SetLocale
@@ -107,13 +102,3 @@ Route::prefix('{locale}')
             return view('empty');
         })->name('empty');
     });
-
-// Auth routes (simple)
-Route::middleware('guest')->group(function () {
-    Route::get('login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('login', [AuthController::class, 'login'])->name('login.post');
-    Route::get('register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('register', [AuthController::class, 'register'])->name('register.post');
-});
-
-Route::post('logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
